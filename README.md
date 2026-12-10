@@ -1,6 +1,6 @@
 # Viajes Restantes
 
-Triage de mantenimiento de flota con lógica difusa. Para cada unidad responde cuántos viajes le quedan en cada tipo de ruta, si hay que mantener, revisar o intervenir, con qué urgencia, y qué datos faltan para decidir.
+Triage de mantenimiento de flota con lógica difusa. Para cada unidad responde cuántos viajes le quedan en cada tipo de ruta, si hay que mantener, revisar o intervenir, con qué urgencia, y qué datos faltan para decidir. Para la flota completa arma la cola del taller y el plan de asignación del día, exportables a Excel.
 
 Proyecto del Hackatón Bécalos Traxión Tech Challenge (DEV.F, diciembre 2026), **Eje 3: Mantenimiento de flota**. Todos los datos y parámetros son ficticios.
 
@@ -34,6 +34,10 @@ En una flota grande el mantenimiento suele ser reactivo: la unidad entra a talle
    - Mantener: en cualquier otro caso.
    - La urgencia sale de los viajes restantes en su ruta habitual divididos entre sus viajes por semana.
 6. **Datos faltantes:** se evalúa con el peor caso de cada dato desconocido y luego se repite con su mejor valor. Si el veredicto o la urgencia cambian, el dato se marca como **decisivo**; si no, como "no cambia la decisión".
+7. **Flota completa:** se carga la flota de ejemplo (30 unidades ficticias) o un CSV/Excel propio con el formato de la plantilla descargable. Cada fila se valida con mensajes claros (por ejemplo, "Fila 12: síntoma no reconocido; se ignoró") y la app arma:
+   - **Cola del taller:** unidades en Intervenir o Revisar, ordenadas por urgencia y por viajes restantes en su ruta habitual, con los sistemas a revisar primero (los de seguridad antes) y los datos decisivos que faltan.
+   - **Plan de asignación del día:** viajes restantes de cada unidad en cada ruta, en colores, con una recomendación: seguir en su ruta, reasignar a una ruta de menor exigencia mientras se programa el taller, o no salir.
+   - Ambas tablas se descargan en un Excel de dos hojas para enviarlo al taller o imprimirlo.
 
 ```mermaid
 flowchart TD
@@ -58,11 +62,14 @@ flowchart TD
 | ¿Con qué urgencia? | **Inmediata.** No debe salir a su próximo viaje. |
 | ¿Qué datos faltan para decidir? | Tipo de unidad, severidad del código, carga y viajes por semana. **Ninguno cambia la decisión**: aun con un código solo informativo, el síntoma de frenos y el servicio vencido bastan para intervenir. Se deben registrar para el diagnóstico en taller. |
 
-Este caso está cubierto por pruebas automatizadas en `tests/test_motor.py`.
+Este caso está cubierto por pruebas automatizadas en `tests/test_motor.py`, que corren en GitHub Actions en cada push.
 
 ## Cómo probarla
 
-**En línea:** abre la app desplegada, presiona uno de los ejemplos (por ejemplo "Caso del reto (PDF)" o "Zona gris") y luego "Evaluar unidad".
+**En línea:**
+1. Abre la app desplegada.
+2. Pestaña "Evaluar una unidad": presiona un ejemplo ("Caso del reto (PDF)", "Zona gris", "Caso ambiguo" o "Unidad sana") y luego "Evaluar unidad".
+3. Pestaña "Flota completa": revisa la cola del taller y el plan de asignación de la flota de ejemplo y descárgalos en Excel. Para probar con datos propios, elige "Subir mi archivo", descarga la plantilla, llénala y súbela.
 
 **En local** (Python 3.12):
 
@@ -91,10 +98,17 @@ motor/
   reglas_duras.py   reglas de seguridad que bloquean rutas
   simulacion.py     severidad, exigencia y simulación de viajes restantes
   evaluacion.py     veredicto, urgencia y análisis de datos faltantes
+  flota.py          lectura y validación de CSV, cola del taller y plan de asignación
 vistas/
   unidad.py         interfaz de evaluación de una unidad
+  flota.py          interfaz de flota, carga de archivos y exportación a Excel
+data/
+  flota_ficticia.csv  30 unidades ficticias (vans, autobuses de personal y escolares, tractocamiones)
 tests/
   test_motor.py     pruebas del motor, incluido el caso del reto
+  test_flota.py     pruebas de lectura, validación y evaluación de flota
+.github/workflows/
+  tests.yml         corre las pruebas en cada push y pull request
 ```
 
 ## Impacto esperado
@@ -107,9 +121,9 @@ Supuesto: una parte de las fallas mecánicas da señales previas (síntomas o c�
 
 ## Limitaciones
 
-- Todos los parámetros (intervalos de servicio, km por viaje, factores de desgaste, pesos de síntomas, umbrales) son **estimaciones del equipo**, no están calibrados con datos históricos de taller ni con mecánicos.
+- Todos los parámetros (intervalos de servicio, km por viaje, factores de desgaste, pesos de síntomas, umbrales) son **estimaciones**, no están calibrados con datos históricos de taller ni con mecánicos.
 - La simulación supone que los síntomas **no empeoran** con cada viaje. En la realidad suelen empeorar, así que el número de viajes es un máximo optimista; por eso el umbral de intervención está en 65 y no más alto.
-- No se conecta a telemetría ni a ningún sistema de Traxión: los datos se capturan a mano.
+- No se conecta a telemetría ni a ningún sistema de Traxión: los datos se capturan a mano o se suben en CSV/Excel.
 - No hay base de datos, usuarios ni historial de evaluaciones.
 - No usa un modelo de lenguaje: la decisión queda en reglas auditables. Interpretar reportes en texto libre del operador con un LLM quedaría como trabajo futuro.
 
