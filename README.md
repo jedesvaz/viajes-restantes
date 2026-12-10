@@ -116,7 +116,7 @@ tests/
 La interfaz solo captura datos y muestra resultados; toda la lógica vive en `motor/`, que es Python puro y se prueba sin Streamlit.
 
 ```mermaid
-flowchart LR
+flowchart TB
     U(["Usuario: jefe de mantenimiento o despachador"])
 
     subgraph UI["Interfaz (Streamlit)"]
