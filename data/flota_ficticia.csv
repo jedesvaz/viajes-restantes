@@ -1,0 +1,31 @@
+id,tipo_unidad,km_desde_servicio,codigo_sistema,codigo_severidad,codigo,sintomas,carga_pct,ruta_habitual,viajes_semana
+VAN-0101,Van de personal (15),3500,,,,,70,Urbana,12
+VAN-0102,Van de personal (15),7000,,,,Testigo eléctrico encendido,70,Urbana,12
+VAN-0103,Van de personal (15),11000,,,,,90,Carretera plana,8
+VAN-0104,Van de personal (15),14000,,,,Golpeteo en suspensión,70,Urbana,14
+VAN-0105,Van de personal (15),16500,,,,,70,Urbana,12
+VAN-0106,Van de personal (15),9000,,,,Frenado con jalón hacia un lado,80,Sierra,6
+VAN-0107,Van de personal (15),5000,Eléctrico,Informativa,SPN 168 FMI 1,,70,Urbana,10
+VAN-0108,Van de personal (15),12500,,,,Ruido al frenar,70,Urbana,12
+AUT-0201,Autobús de personal (40),6000,,,,,70,Urbana,10
+AUT-0202,Autobús de personal (40),30000,,,,Pérdida de potencia,80,Sierra,6
+AUT-0203,Autobús de personal (40),15000,,,,Vibración al frenar,90,Sierra,8
+AUT-0204,Autobús de personal (40),21000,,,,Cambios bruscos,70,Carretera plana,8
+AUT-0205,Autobús de personal (40),9000,,,,,100,Sierra,6
+AUT-0206,Autobús de personal (40),27000,,,,,70,Carretera plana,8
+AUT-0207,Autobús de personal (40),18000,Motor,Advertencia,SPN 110 FMI 0,Humo en el escape,70,Carretera plana,8
+AUT-0208,Autobús de personal (40),4000,,,,Desgaste irregular de llantas,70,Urbana,10
+ESC-0301,Autobús escolar,8000,,,,,70,Urbana,10
+ESC-0302,Autobús escolar,13000,,,,Testigo eléctrico encendido,70,Urbana,10
+ESC-0303,Autobús escolar,19000,,,,,70,Urbana,10
+ESC-0304,Autobús escolar,24000,,,,Ruido al frenar,70,Urbana,10
+ESC-0305,Autobús escolar,5000,Frenos,Crítica,SPN 1121 FMI 7,,70,Urbana,10
+ESC-0306,Autobús escolar,11000,,,,,70,Urbana,10
+TRC-0401,Tractocamión de carga,12000,,,,,100,Carretera plana,5
+TRC-0402,Tractocamión de carga,25000,,,,Humo en el escape,90,Carretera plana,5
+TRC-0403,Tractocamión de carga,38000,,,,,100,Sierra,4
+TRC-0404,Tractocamión de carga,20000,,,,Pérdida de presión de aire,90,Sierra,4
+TRC-0405,Tractocamión de carga,44000,Motor,Advertencia,SPN 102 FMI 18,Pérdida de potencia,100,Sierra,5
+TRC-0406,Tractocamión de carga,8000,,,,,80,Carretera plana,5
+AUT-0299,,82000,Frenos,,,Vibración al frenar,,Sierra,
+AUT-0412,Autobús de personal (40),12000,Frenos,,SPN 521 FMI 2,Ruido al frenar,60,Urbana,10
