@@ -111,6 +111,62 @@ tests/
   tests.yml         corre las pruebas en cada push y pull request
 ```
 
+## Arquitectura
+
+La interfaz solo captura datos y muestra resultados; toda la lógica vive en `motor/`, que es Python puro y se prueba sin Streamlit.
+
+```mermaid
+flowchart TB
+    U(["Usuario: jefe de mantenimiento o despachador"])
+
+    subgraph UI["Interfaz (Streamlit)"]
+        VU["vistas/unidad.py<br/>Evaluar una unidad"]
+        VF["vistas/flota.py<br/>Flota completa"]
+    end
+
+    subgraph MOTOR["Motor (Python puro)"]
+        FL["flota.py<br/>lectura y validación de archivos"]
+        EV["evaluacion.py<br/>veredicto, urgencia, datos faltantes"]
+        SI["simulacion.py<br/>severidad, exigencia, viajes"]
+        RD["reglas_duras.py<br/>reglas de seguridad R1 y R2"]
+        DF["difuso.py<br/>inferencia Mamdani"]
+        PE["pertenencia.py<br/>trapecio y triángulo"]
+        PA["parametros.py<br/>unidades, rutas, síntomas, umbrales"]
+    end
+
+    subgraph DATOS["Datos"]
+        CSV[("data/flota_ficticia.csv")]
+        ARCH[("CSV o Excel del usuario")]
+        XLSX[("Excel exportado: cola y plan")]
+    end
+
+    subgraph INFRA["Despliegue"]
+        GH["GitHub: repo público"]
+        GA["GitHub Actions: pytest en cada push"]
+        SC["Streamlit Community Cloud"]
+    end
+
+    U --> VU
+    U --> VF
+    VU --> EV
+    VF --> FL
+    FL --> EV
+    CSV --> VF
+    ARCH --> VF
+    VF --> XLSX
+    EV --> SI
+    SI --> RD
+    SI --> DF
+    DF --> PE
+    PA -.-> FL
+    PA -.-> SI
+    PA -.-> RD
+    PA -.-> EV
+    GH --> GA
+    GH --> SC
+    SC -- sirve la app --> U
+```
+
 ## Impacto esperado
 
 - **Menos unidades fuera de operación sin necesidad.** Una unidad que ya no debe bajar la sierra todavía puede trabajar en ruta urbana. Para una flota del tamaño de la de Traxión (más de 10 mil unidades), mantener aunque sea una pequeña fracción de unidades en operación con la ruta adecuada es capacidad recuperada.

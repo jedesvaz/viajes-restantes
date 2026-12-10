@@ -31,3 +31,13 @@ Prompts reales del proyecto, qué nos devolvió la IA (Claude) y qué corregimos
 **Qué corregimos:** al calibrar, una unidad **sin síntomas nunca llegaba al umbral de intervención**, aunque llevara el triple de km de su intervalo de servicio: el riesgo se quedaba en "medio" (45) y la simulación no terminaba. Agregamos el conjunto "muy vencido" y cuatro reglas para que un servicio muy atrasado eleve el riesgo por sí solo.
 
 **Qué rechazamos:** usar `scikit-fuzzy`. Programamos las funciones de pertenencia con NumPy (unas 20 líneas) para evitar dependencias pesadas en el despliegue y poder explicar cada línea. También rechazamos ejecutar `streamlit` directamente en Windows: Smart App Control bloqueaba el ejecutable y lo cambiamos por `python -m streamlit`, que quedó documentado en el README.
+
+## Prompt 4: Llevar la solución a algo usable en el trabajo
+
+**Prompt:** "Quisiera saber si es posible verla en producción. Me gustaría que eso también sea un diferenciador: que los datos usados, los resultados y la forma de desplegarlos sean útiles para una persona que lo necesite en su trabajo."
+
+**Qué devolvió:** cuatro frentes: datos con forma real (tipos de unidad de Traxión, códigos estilo J1939), carga de archivos propios con plantilla, resultados para dos usuarios (cola del taller y plan de asignación exportables a Excel) y prácticas de despliegue (pruebas, GitHub Actions, versiones fijas). También sugería base de datos, autenticación por base de operación e integración con telemetría.
+
+**Qué corregimos:** el workflow de GitHub Actions quedó guardado en `.github/tests.yml` en lugar de `.github/workflows/tests.yml`. GitHub no lo detectaba ("No workflows found") y el PR no mostraba ningún check. Lo movimos con `git mv` y las pruebas empezaron a correr en cada push.
+
+**Qué rechazamos:** la base de datos, la autenticación y la integración con telemetría. No cambian la lógica de decisión y no caben en el tiempo del hackatón; quedaron en la sección "Camino a producción" del README.
